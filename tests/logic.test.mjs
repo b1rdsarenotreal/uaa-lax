@@ -398,3 +398,16 @@ console.log(`${n} checks ok in ${Date.now() - t0} ms`);
   assert.ok(c1.every(u => u && !u.legacy && u.rank >= 1), 'later classes come from the season before');
   console.log(`  recruiting ok: KPI ${top} ${K[top].kpi.toFixed(3)}, ${d.plan.entries.filter(e => e.to).length} transfers`);
 }
+
+// No conference rematch in back-to-back weeks (the owner's report, Nov. 2026:
+// trading conference weeks had put home-and-homes back to back).
+{ const LG = await import('../js/league.js');
+  for (const side of ['men', 'women']) {
+    const s = LG.currentSeason(LG.newLeague({ side }));
+    const by = {};
+    for (const g of s.games) if (g.type === 'regular' && g.confGame) (by[[g.home, g.away].sort().join('|')] ||= []).push(g.week);
+    const b2b = Object.entries(by).filter(([, w]) => w.length > 1 && Math.abs(w[0] - w[1]) === 1);
+    assert.equal(b2b.length, 0, `${side}: back-to-back rematches ${b2b.map(([k]) => k).join(', ')}`);
+  }
+  console.log('  no back-to-back conference rematches');
+}

@@ -83,7 +83,9 @@ unless the owner asks.
   game or series of half), and trades two conference weeks when every team
   plays on the same days in both. A pair meeting twice keeps one at each
   school. A once-a-year pair swaps hosts from last year unless the rule
-  needs otherwise.
+  needs otherwise. Trading weeks never puts a pair's two meetings back to back
+  (`REMATCH_GAP`, `REMATCH_COST`: a rematch one or two conference weeks
+  after the first meeting costs, the owner's report, Nov. 2026).
 - Regionals avoid first-round matchups between conference rivals
   (`avoidConferenceMatchups` in `js/postseason.js`, the owner's rule): after
   the serpentine, teams on one seed line trade regionals (lowest lines

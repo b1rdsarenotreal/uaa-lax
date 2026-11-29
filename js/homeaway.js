@@ -17,9 +17,12 @@
 // Last year's hosts (`lastHost(a, b)`): a pair that meets once a year swaps
 // hosts; that gives way only when the rule above needs it.
 
-import { shuffle } from './util.js?v=20261128230708';
+import { shuffle } from './util.js?v=20261128235415';
 
 export const MAX_AWAY = 2;
+// Two meetings of a pair in conference weeks this close (1 = back to back)
+// cost REMATCH_COST, more the closer they are.
+export const REMATCH_GAP = 2, REMATCH_COST = 20;
 export const MAX_HOME = 3;
 
 const KEY = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
@@ -106,6 +109,15 @@ function spreadOne(confGames, allGames, r, { lastHost, canMoveTo, keepSwaps, ite
       a = wk[w].every(x => !x) ? a + 1 : 0; h = wk[w].every(x => x) ? h + 1 : 0;
       if (a > MAX_AWAY) c += 100; if (h > MAX_HOME) c += 100;
       if (a === MAX_AWAY) c += 1;
+    }
+    // A rematch right after the first meeting (the next conference week, or
+    // the one after) costs too: trading weeks must not put a home-and-home
+    // back to back (the owner's report, Nov. 2026).
+    const seen = {};
+    for (const g of gamesOf[t]) { const o = g.home === t ? g.away : g.home; (seen[o] ||= new Set()).add(g.week); }
+    for (const ws of Object.values(seen)) {
+      const l = [...ws].sort((x, y) => x - y);
+      for (let i = 1; i < l.length; i++) { const gap = l[i] - l[i - 1]; if (gap <= REMATCH_GAP) c += REMATCH_COST * (REMATCH_GAP + 1 - gap); }
     }
     return c + Math.max(0, Math.abs(2 * home - gamesOf[t].length) - allowed[t]) * 1000;
   };
