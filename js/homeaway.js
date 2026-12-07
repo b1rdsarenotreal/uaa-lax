@@ -17,7 +17,7 @@
 // Last year's hosts (`lastHost(a, b)`): a pair that meets once a year swaps
 // hosts; that gives way only when the rule above needs it.
 
-import { shuffle } from './util.js?v=20261206194956';
+import { shuffle } from './util.js?v=20261206200202';
 
 export const MAX_AWAY = 2;
 // Two meetings of a pair in conference weeks this close (1 = back to back)
